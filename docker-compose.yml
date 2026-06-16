@@ -1,0 +1,115 @@
+version: '3.8'
+
+services:
+  node1:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: kv-node1
+    command: [
+      "-id=1",
+      "-http=:8080",
+      "-rpc=:9001",
+      "-peers=node2:9001,node3:9001,node4:9001,node5:9001",
+      "-data=/app/data"
+    ]
+    ports:
+      - "8001:8080"
+      - "9001:9001"
+    networks:
+      - cluster_net
+    volumes:
+      - node1_data:/app/data
+
+  node2:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: kv-node2
+    command: [
+      "-id=2",
+      "-http=:8080",
+      "-rpc=:9001",
+      "-peers=node1:9001,node3:9001,node4:9001,node5:9001",
+      "-data=/app/data"
+    ]
+    ports:
+      - "8002:8080"
+      - "9002:9001"
+    networks:
+      - cluster_net
+    volumes:
+      - node2_data:/app/data
+
+  node3:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: kv-node3
+    command: [
+      "-id=3",
+      "-http=:8080",
+      "-rpc=:9001",
+      "-peers=node1:9001,node2:9001,node4:9001,node5:9001",
+      "-data=/app/data"
+    ]
+    ports:
+      - "8003:8080"
+      - "9003:9001"
+    networks:
+      - cluster_net
+    volumes:
+      - node3_data:/app/data
+
+  node4:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: kv-node4
+    command: [
+      "-id=4",
+      "-http=:8080",
+      "-rpc=:9001",
+      "-peers=node1:9001,node2:9001,node3:9001,node5:9001",
+      "-data=/app/data"
+    ]
+    ports:
+      - "8004:8080"
+      - "9004:9001"
+    networks:
+      - cluster_net
+    volumes:
+      - node4_data:/app/data
+
+  node5:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: kv-node5
+    command: [
+      "-id=5",
+      "-http=:8080",
+      "-rpc=:9001",
+      "-peers=node1:9001,node2:9001,node3:9001,node4:9001",
+      "-data=/app/data"
+    ]
+    ports:
+      - "8005:8080"
+      - "9005:9001"
+    networks:
+      - cluster_net
+    volumes:
+      - node5_data:/app/data
+
+networks:
+  cluster_net:
+    driver: bridge
+
+volumes:
+  node1_data:
+  node2_data:
+  node3_data:
+  node4_data:
+  node5_data:
+
+# Made with Bob
